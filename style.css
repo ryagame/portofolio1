@@ -1,0 +1,411 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+}
+
+body {
+    background-color: #0c0817; 
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+}
+
+.jojo-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 15%, transparent 16%);
+    background-size: 16px 16px;
+    z-index: -2;
+}
+
+.jojo-floating-sfx {
+    position: fixed;
+    bottom: 5%;
+    right: -2%;
+    font-size: 6rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.02);
+    transform: rotate(-12deg);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.portfolio-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+
+.jojo-header {
+    margin-bottom: 40px;
+}
+
+.jp-tag {
+    background-color: #ef476f;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    letter-spacing: 2px;
+}
+
+.main-title {
+    font-size: 3rem;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    text-shadow: 3px 3px 0px #ffd166;
+}
+
+.user-sub {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    color: #06d6a0;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.deck-container {
+    position: relative;
+    width: 100%;
+    height: 520px;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+.tarot-deck {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    perspective: 1000px;
+}
+
+.tarot-card {
+    position: absolute;
+    width: 310px;
+    height: 100%;
+    left: 50%;
+    margin-left: -155px;
+    background: #ffffff;
+    color: #111;
+    border: 5px solid #111;
+    padding: 14px; 
+    box-shadow: 5px 5px 0px #111;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s, filter 0.5s;
+}
+
+.card-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.roman-num {
+    font-size: 1.4rem;
+    border-bottom: 2px dashed #111;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.card-image-box {
+    width: 100%;
+    height: 310px; 
+    border: 3px solid #111;
+    background-color: #000; 
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    filter: contrast(110%);
+    transition: filter 0.3s;
+}
+
+.card-badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #111;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 2px 0;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    margin: 8px 0 4px 0; 
+    border-bottom: 3px solid #111;
+    width: fit-content;
+    align-self: center;
+}
+
+.card-text {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    font-weight: bold;
+    text-align: left;
+}
+
+.jojo-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #111;
+    padding: 5px 10px;
+    margin-bottom: 4px;
+    background-color: #f8f9fa;
+    box-shadow: 3px 3px 0px #111;
+}
+
+.status-lbl {
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.status-val {
+    font-size: 1.3rem;
+    color: #ef476f;
+}
+
+.card-links {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sm-btn {
+    text-decoration: none;
+    color: #fff;
+    background: #111;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    border: 2px solid #111;
+    box-shadow: 2px 2px 0px #ef476f;
+    transition: all 0.2s;
+}
+
+.sm-btn:hover {
+    background: #fff;
+    color: #111;
+    box-shadow: 0px 0px 0px #111;
+}
+
+.tarot-card {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 0, -200px);
+}
+
+#card1:checked ~ .tarot-deck #slide1 { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; z-index: 10; box-shadow: 15px 15px 0px #ffd166;}
+#card1:checked ~ .tarot-deck #slide2 { transform: translate3d(180px, 0, -100px) rotateY(-20deg); opacity: 0.4; filter: blur(2px); pointer-events: auto; z-index: 5; }
+#card1:checked ~ .tarot-deck #slide3 { transform: translate3d(320px, 0, -150px) rotateY(-35deg); opacity: 0.1; filter: blur(4px); }
+#card1:checked ~ .tarot-deck #slide4 { transform: translate3d(-180px, 0, -100px) rotateY(20deg); opacity: 0.4; filter: blur(2px); }
+
+#card2:checked ~ .tarot-deck #slide2 { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; z-index: 10; box-shadow: 15px 15px 0px #ffd166; }
+#card2:checked ~ .tarot-deck #slide3 { transform: translate3d(180px, 0, -100px) rotateY(-20deg); opacity: 0.4; filter: blur(2px); pointer-events: auto; z-index: 5; }
+#card2:checked ~ .tarot-deck #slide4 { transform: translate3d(320px, 0, -150px) rotateY(-35deg); opacity: 0.1; filter: blur(4px); }
+#card2:checked ~ .tarot-deck #slide1 { transform: translate3d(-180px, 0, -100px) rotateY(20deg); opacity: 0.4; filter: blur(2px); pointer-events: auto; z-index: 5; }
+
+#card3:checked ~ .tarot-deck #slide3 { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; z-index: 10; box-shadow: 15px 15px 0px #ffd166; }
+#card3:checked ~ .tarot-deck #slide4 { transform: translate3d(180px, 0, -100px) rotateY(-20deg); opacity: 0.4; filter: blur(2px); pointer-events: auto; z-index: 5; }
+#card3:checked ~ .tarot-deck #slide2 { transform: translate3d(-180px, 0, -100px) rotateY(20deg); opacity: 0.4; filter: blur(2px); pointer-events: auto; z-index: 5; }
+#card3:checked ~ .tarot-deck #slide1 { transform: translate3d(-320px, 0, -150px) rotateY(35deg); opacity: 0.1; filter: blur(4px); }
+
+#card4:checked ~ .tarot-deck #slide4 { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; z-index: 10; box-shadow: 15px 15px 0px #ffd166; }
+#card4:checked ~ .tarot-deck #slide1 { transform: translate3d(180px, 0, -100px) rotateY(-20deg); opacity: 0.4; filter: blur(2px); pointer-events: auto; z-index: 5; }
+#card4:checked ~ .tarot-deck #slide3 { transform: translate3d(-180px, 0, -100px) rotateY(20deg); opacity: 0.4; filter: blur(2px); pointer-events: auto; z-index: 5; }
+#card4:checked ~ .tarot-deck #slide2 { transform: translate3d(-320px, 0, -150px) rotateY(35deg); opacity: 0.1; filter: blur(4px); }
+
+.slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+.dot {
+    width: 14px;
+    height: 14px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s, transform 0.3s;
+}
+#card1:checked ~ .slide-dots .dot:nth-child(1),
+#card2:checked ~ .slide-dots .dot:nth-child(2),
+#card3:checked ~ .slide-dots .dot:nth-child(3),
+#card4:checked ~ .slide-dots .dot:nth-child(4) {
+    background-color: #ef476f;
+    transform: scale(1.2);
+    border-color: #ef476f;
+}
+
+.scrollable-content {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.scroll-panel {
+    background-color: #ffffff;
+    color: #111;
+    border: 5px solid #111;
+    padding: 30px;
+    position: relative;
+    text-align: left;
+    box-shadow: 12px 12px 0px #ef476f;
+    transition: transform 0.2s;
+}
+.scroll-panel:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 15px 15px 0px #ef476f;
+}
+
+.panel-tag-gold {
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background-color: #ffd166;
+    color: #111;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 12px;
+    border: 2px solid #111;
+    letter-spacing: 1px;
+}
+
+.scroll-title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 4px solid #111;
+    padding-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.timeline-box {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    border-left: 4px dashed #111;
+    padding-left: 20px;
+    margin-left: 10px;
+}
+.timeline-badge {
+    background-color: #111;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    width: fit-content;
+    margin-bottom: 6px;
+}
+.timeline-detail h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+.timeline-detail p {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    font-weight: bold;
+    color: #333;
+}
+
+.arsenal-subtitle {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #444;
+}
+.arsenal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+.arsenal-item {
+    border: 3px solid #111;
+    padding: 15px;
+    background-color: #f8f9fa;
+    text-align: center;
+    box-shadow: 5px 5px 0px #111;
+}
+.arsenal-icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+.arsenal-item h4 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+.arsenal-item p {
+    font-family: 'Courier New', monospace;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #666;
+}
+
+.trivia-section {
+    background-color: #ffd166;
+    box-shadow: 12px 12px 0px #111;
+}
+.trivia-layout {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.trivia-sfx {
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #ef476f;
+    font-weight: 900;
+}
+.trivia-text {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #111;
+}
+
+@media (max-width: 768px) {
+    .arsenal-grid { grid-template-columns: repeat(2, 1fr); }
+    .trivia-layout { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 650px) {
+    .main-title { font-size: 2rem; }
+    .tarot-card { width: 260px; height: 420px; margin-left: -130px; }
+    
+    #card1:checked ~ .tarot-deck #slide2,
+    #card2:checked ~ .tarot-deck #slide3,
+    #card3:checked ~ .tarot-deck #slide4,
+    #card4:checked ~ .tarot-deck #slide1 { transform: translate3d(65px, 0, -80px) scale(0.85); opacity: 0.3; }
+    #card1:checked ~ .tarot-deck #slide4,
+    #card2:checked ~ .tarot-deck #slide1,
+    #card3:checked ~ .tarot-deck #slide2,
+    #card4:checked ~ .tarot-deck #slide3 { transform: translate3d(-65px, 0, -80px) scale(0.85); opacity: 0.3; }
+}
